@@ -1,0 +1,11 @@
+/* Sri Viswa Connect - Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #F4F7FB;
+}

@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+:root {
+  --bg-color: #F4F7FB;
+  --text-main: #1C2A4A;
+  --text-muted: #64748B;
+  --brand-blue: #4A90E2;
+  --brand-blue-hover: #357ABD;
+  --brand-green: #50B86C;
+  --border-light: rgba(226, 232, 240, 0.8);
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --footer-bg: rgba(255, 255, 255, 0.85);
+  --danger: #EF4444;
+  --card-bg: rgba(255, 255, 255, 0.95);
+}
+
+body.dark-mode {
+  --bg-color: #0F172A;
+  --text-main: #F1F5F9;
+  --text-muted: #CBD5E1;
+  --border-light: rgba(51, 65, 85, 0.8);
+  --header-bg: rgba(30, 41, 59, 0.9);
+  --footer-bg: rgba(30, 41, 59, 0.9);
+  --card-bg: rgba(30, 41, 59, 0.95);
+  --brand-blue: #60A5FA;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: 0.3s;
+  background-image: radial-gradient(circle at top right, rgba(74, 144, 226, 0.05), transparent 40%);
+}
+
+.app-container { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* =========================================
+   HEADER & FOOTER (Fixed & Transparent)
+   ========================================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 15px;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-main);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.logo-area { display: flex; align-items: center; gap: 10px; }
+.header-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
+.header h1 { font-size: 1rem; font-weight: 600; color: var(--text-main); }
+
+body.dark-mode .header h1 { color: #FFFFFF !important; }
+body.dark-mode .header .logo-area { color: #FFFFFF; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+/* Premium Transparent Icons */
+.icon-btn {
+  background: transparent !important; 
+  border: none !important; 
+  box-shadow: none !important;
+  color: var(--text-main); 
+  width: 38px; 
+  height: 38px;
+  border-radius: 50%;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  cursor: pointer; 
+  transition: all 0.3s ease; 
+  font-size: 1.3rem; 
+  padding: 0;
+}
+.icon-btn:hover { background: rgba(0, 0, 0, 0.05) !important; transform: scale(1.05); }
+body.dark-mode .icon-btn { color: #FFFFFF !important; }
+body.dark-mode .icon-btn:hover { background: rgba(255, 255, 255, 0.1) !important; }
+
+.logout-btn {
+  background: var(--danger); color: white; border: none;
+  padding: 6px 12px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+.logout-btn:hover { background: #DC2626; }
+
+.footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--footer-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-main);
+  text-align: center;
+  padding: 10px;
+  font-size: 0.8rem;
+  z-index: 1000;
+  border-top: 1px solid var(--border-light);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* =========================================
+   MAIN CONTENT & SPACING
+   ========================================= */
+.main-content {
+  flex: 1;
+  padding: 100px 15px 80px 15px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.admin-content {
+  padding-top: 110px !important; 
+  justify-content: flex-start !important;
+}
+
+.page-title { font-size: 1.6rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; text-align: center; }
+.welcome-note { font-size: 0.95rem; color: var(--text-muted); font-style: italic; margin-bottom: 25px; text-align: center; line-height: 1.5; }
+
+/* =========================================
+   PREMIUM CARDS & GRIDS
+   ========================================= */
+.tiles-container { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 600px; }
+.tile { flex: 1; min-width: 140px; max-width: 280px; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 20px; cursor: pointer; color: white; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: 0.4s; }
+.tile:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 15px 30px rgba(74, 144, 226, 0.3); }
+.blue-tile { background: linear-gradient(135deg, #4A90E2 0%, #1E3A8A 100%); }
+.green-tile { background: linear-gradient(135deg, #50B86C 0%, #166534 100%); }
+.tile .icon { font-size: 2.5rem; margin-bottom: 10px; }
+.tile h3 { font-size: 1.1rem; font-weight: 600; }
+
+.grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; max-width: 600px; }
+.card { 
+  background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 16px; 
+  padding: 20px 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; 
+  cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.04); transition: 0.3s; 
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(74, 144, 226, 0.15); border-color: var(--brand-blue); }
+.card-icon { font-size: 2rem; margin-bottom: 10px; }
+.card-title { font-size: 0.95rem; font-weight: 600; color: var(--text-main); text-align: center; }
+
+/* =========================================
+   PREMIUM WELCOME CARD (Light Logo Colours)
+   ========================================= */
+.premium-welcome-card {
+  background: linear-gradient(135deg, #E8F2FA 0%, #EAF7EE 100%); /* లైట్ బ్లూ & గ్రీన్ */
+  color: #1C2A4A !important; 
+  border: 1px solid rgba(74, 144, 226, 0.2); 
+  width: 100%;
+  max-width: 600px;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(26, 116, 186, 0.08); 
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+.premium-welcome-card h2 { 
+  font-size: 1.5rem; 
+  font-weight: 700; 
+  margin-bottom: 8px; 
+  line-height: 1.3; 
+  color: #0F2540 !important; /* డార్క్ నేవీ */
+}
+
+.premium-welcome-card p { 
+  font-size: 0.9rem; 
+  opacity: 0.9; 
+  color: #4A90E2 !important; /* లోగో బ్లూ */
+  font-weight: 500;
+}
+
+/* =========================================
+   LOGIN & FORMS
+   ========================================= */
+.premium-card { background: var(--card-bg); border-radius: 20px; padding: 30px 25px; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); border: 1px solid var(--border-light); margin-bottom: 20px; }
+.login-card { background: var(--card-bg); border-radius: 24px; padding: 35px 25px; width: 100%; max-width: 400px; margin: 0 auto; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); border: 1px solid var(--border-light); }
+.login-icon { font-size: 3.5rem; margin-bottom: 15px; }
+
+.login-card h2 { 
+  font-size: 1.8rem; 
+  font-weight: 700; 
+  color: var(--text-main); 
+  margin-bottom: 8px; 
+  letter-spacing: -0.5px;
+}
+
+.login-subtitle { 
+  color: #64748B; 
+  font-size: 0.95rem; 
+  font-weight: 500;
+  margin-bottom: 25px; 
+  background: transparent; 
+  padding: 0;
+}
+body.dark-mode .login-subtitle { color: #CBD5E1; }
+
+.input-group { width: 100%; margin-bottom: 16px; text-align: left; }
+.input-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+.input-field { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-light); background: rgba(248, 250, 252, 0.5); color: var(--text-main); font-size: 0.95rem; outline: none; transition: 0.3s; }
+.input-field:focus { background: #FFFFFF; border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15); }
+body.dark-mode .input-field { background: rgba(15, 23, 42, 0.5); }
+body.dark-mode .input-field:focus { background: #0F172A; border-color: var(--brand-blue); }
+
+/* =========================================
+   BUTTONS & SWITCH
+   ========================================= */
+.btn-primary, .continue-btn { background: var(--brand-blue); color: white; border: none; padding: 14px; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%; transition: 0.3s; margin-top: 10px; }
+.btn-primary:hover, .continue-btn:hover { background: var(--brand-blue-hover); }
+
+.quick-actions { display: flex; gap: 12px; margin-top: 25px; width: 100%; max-width: 600px; justify-content: center; flex-wrap: wrap; }
+.btn-quick, .switch-btn { background: var(--card-bg); border: 1px solid rgba(74, 144, 226, 0.2); color: var(--brand-blue); padding: 10px 20px; border-radius: 25px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.3s; }
+.btn-quick:hover, .switch-btn:hover { background: var(--brand-blue); color: white; transform: translateY(-2px); }
+
+.switch-container { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.switch { position: relative; display: inline-block; width: 46px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 22px; }
+.slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--brand-green); }
+input:checked + .slider:before { transform: translateX(24px); }
+.switch-text { font-size: 0.85rem; color: var(--text-main); font-weight: 600; }
+
+/* =========================================
+   POPUP & MISC
+   ========================================= */
+.popup-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 10000; }
+.popup-content { background: var(--card-bg); padding: 25px; border-radius: 16px; width: 90%; max-width: 320px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.popup-text { color: var(--text-main); font-size: 1rem; font-weight: 600; margin-bottom: 20px; }
+.whatsapp-btn { display: flex; align-items: center; justify-content: center; background-color: #25D366; color: white; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 600; margin-bottom: 15px; width: 100%; font-size: 0.9rem; }
+.close-popup { background: transparent; border: none; color: var(--danger); font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+
+/* =========================================
+   SPECIFIC PAGE ADJUSTMENTS
+   ========================================= */
+.home-content {
+  padding-top: 120px !important;
+  justify-content: flex-start;
+}
+.home-content .page-title { margin-top: 10px; }
+.home-content .welcome-note { margin-bottom: 30px; }
+.home-content .tiles-container { margin-top: 10px; margin-bottom: 20px; }
+.home-content .switch-container { margin-top: 20px; }
+
+.welcome-main {
+  padding-top: 120px !important;
+  justify-content: center;
+}
+.welcome-card {
+  background: var(--card-bg);
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-light);
+  max-width: 450px;
+  width: 100%;
+  margin-bottom: 25px;
+}
+.premium-icon { font-size: 4rem; margin-bottom: 15px; display: inline-block; }
+.welcome-card h2 { font-size: 1.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 15px; }
+.welcome-card .welcome-note { font-size: 0.95rem; color: var(--text-muted); font-style: italic; margin-bottom: 30px; line-height: 1.6; }
+.welcome-main .switch-btn { background: var(--card-bg); border: 1px solid rgba(74, 144, 226, 0.2); color: var(--brand-blue); padding: 12px 24px; border-radius: 30px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.3s; }
+.welcome-main .switch-btn:hover { background: var(--brand-blue); color: white; transform: translateY(-2px); }
+
+.w-100 { width: 100%; }
